@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{% if form.instance.pk %}Editar Cliente{% else %}Cadastrar Novo Cliente{% endif %}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <fieldset style="border:1px solid #ccc; padding:15px; border-radius:5px;">
+        <legend>Informações Básicas</legend>
+        <p>{{ form.tipo.label_tag }} {{ form.tipo }}</p>
+        <p>{{ form.nome.label_tag }} {{ form.nome }}</p>
+        <p>{{ form.razao_social.label_tag }} {{ form.razao_social }}</p>
+        <p>{{ form.data_nascimento.label_tag }} {{ form.data_nascimento }}</p>
+        <p>{{ form.cpf.label_tag }} {{ form.cpf }}</p>
+        <p>{{ form.cnpj.label_tag }} {{ form.cnpj }}</p>
+        <p>{{ form.documento.label_tag }} {{ form.documento }}</p>
+    </fieldset>
+
+    <fieldset style="border:1px solid #ccc; padding:15px; border-radius:5px; margin-top:15px;">
+        <legend>Contato</legend>
+        <p>{{ form.email.label_tag }} {{ form.email }}</p>
+        <p>{{ form.telefone.label_tag }} {{ form.telefone }}</p>
+        <p>{{ form.telefone02.label_tag }} {{ form.telefone02 }}</p>
+    </fieldset>
+
+    <fieldset style="border:1px solid #ccc; padding:15px; border-radius:5px; margin-top:15px;">
+        <legend>Endereço</legend>
+        <p>{{ form.cep.label_tag }} {{ form.cep }}</p>
+        <p>{{ form.logradouro.label_tag }} {{ form.logradouro }}</p>
+        <p>{{ form.numero.label_tag }} {{ form.numero }}</p>
+        <p>{{ form.complemento.label_tag }} {{ form.complemento }}</p>
+        <p>{{ form.bairro.label_tag }} {{ form.bairro }}</p>
+        <p>{{ form.cidade.label_tag }} {{ form.cidade }}</p>
+        <p>{{ form.estado.label_tag }} {{ form.estado }}</p>
+        <p>{{ form.pais.label_tag }} {{ form.pais }}</p>
+        <p>{{ form.endereco.label_tag }} {{ form.endereco }}</p>
+    </fieldset>
+
+    <br>
+    <button type="submit" style="padding:8px 15px; background:#fdd835; border:none; border-radius:4px;">💾 Salvar</button>
+    <a href="{% url 'cliente_list' %}" style="margin-left:10px;">⬅ Voltar</a>
+</form>
+{% endblock %}
