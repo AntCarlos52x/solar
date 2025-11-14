@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Seu Carrinho</h2>
+
+{% if carrinho %}
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Produto</th>
+        <th>Quantidade</th>
+        <th>Preço</th>
+        <th>Subtotal</th>
+        <th>Ação</th>
+    </tr>
+
+    {% for id, item in carrinho.items %}
+    <tr>
+        <td>{{ item.nome }}</td>
+        <td>{{ item.quantidade }}</td>
+        <td>R$ {{ item.preco }}</td>
+        <td>R$ {{ item.preco|floatformat:2|add:item.quantidade }}</td>
+        <td>
+            <a href="{% url 'remove_carrinho' id %}">Remover</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Total: R$ {{ total }}</h3>
+
+{% else %}
+<p>Seu carrinho está vazio.</p>
+{% endif %}
+
+<a href="/loja/"><button>Continuar comprando</button></a>
+
+{% endblock %}

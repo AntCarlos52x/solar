@@ -59,3 +59,5 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 LOGIN_REDIRECT_URL = '/produtos/'
 LOGOUT_REDIRECT_URL = '/login/'
 LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/loja/'
+LOGOUT_REDIRECT_URL = '/'

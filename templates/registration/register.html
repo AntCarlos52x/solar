@@ -1,15 +1,12 @@
-{% extends 'base.html' %}
-{% block content %}
-<h2>Criar nova conta</h2>
+{% extends "base.html" %}
 
-<form method="POST" style="max-width:400px;">
+{% block content %}
+<h2>Criar Conta</h2>
+
+<form method="post">
     {% csrf_token %}
     {{ form.as_p }}
-
-    <button type="submit" style="padding:8px 15px; background:#4CAF50; color:white; border:none; border-radius:4px;">
-        Cadastrar
-    </button>
+    <button type="submit">Registrar</button>
 </form>
 
-<p>Já tem uma conta? <a href="{% url 'login' %}">Fazer login</a></p>
 {% endblock %}
