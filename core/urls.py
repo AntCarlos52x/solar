@@ -2,7 +2,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # CLIENTES
+    path('', views.index, name='index'),
+
+    # registro
+    path('register/', views.register, name='register'),
+
+    # CLIENTES (apenas admin)
     path('clientes/', views.cliente_list, name='cliente_list'),
     path('clientes/novo/', views.cliente_create, name='cliente_create'),
     path('clientes/editar/<int:pk>/', views.cliente_edit, name='cliente_edit'),

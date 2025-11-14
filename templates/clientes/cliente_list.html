@@ -2,7 +2,9 @@
 {% block content %}
 <h2>Lista de Clientes</h2>
 
-<a href="{% url 'cliente_create' %}" class="btn">➕ Novo Cliente</a>
+{% if user.is_authenticated and user.is_staff %}
+  <a href="{% url 'cliente_create' %}" class="btn">➕ Novo Cliente</a>
+{% endif %}
 
 <table border="1" cellspacing="0" cellpadding="8">
     <tr>
@@ -12,7 +14,9 @@
         <th>Telefone</th>
         <th>Cidade</th>
         <th>Estado</th>
+        {% if user.is_authenticated and user.is_staff %}
         <th>Ações</th>
+        {% endif %}
     </tr>
     {% for cliente in clientes %}
     <tr>
@@ -22,10 +26,12 @@
         <td>{{ cliente.telefone }}</td>
         <td>{{ cliente.cidade }}</td>
         <td>{{ cliente.estado }}</td>
+        {% if user.is_authenticated and user.is_staff %}
         <td>
             <a href="{% url 'cliente_edit' cliente.pk %}">✏️ Editar</a> |
             <a href="{% url 'cliente_delete' cliente.pk %}" onclick="return confirm('Deseja excluir este cliente?')">🗑️ Excluir</a>
         </td>
+        {% endif %}
     </tr>
     {% empty %}
     <tr>
