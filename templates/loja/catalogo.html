@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Produtos Disponíveis</h2>
+
+<form method="GET" style="margin-bottom:20px;">
+    <input type="text" name="search" placeholder="Buscar produto..." value="{{ search }}">
+    <button type="submit">Buscar</button>
+</form>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px;">
+    {% for p in produtos %}
+    <div style="border:1px solid #ccc; padding:10px; width:250px;">
+        <h3>{{ p.nome }}</h3>
+        <p>{{ p.descricao }}</p>
+        <p><strong>R$ {{ p.preco }}</strong></p>
+        <p>Estoque: {{ p.estoque }}</p>
+        <a href="{% url 'add_carrinho' p.id %}">
+            <button>Adicionar ao Carrinho</button>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

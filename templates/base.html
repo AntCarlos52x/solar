@@ -1,41 +1,87 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <title>SolarShop</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta charset="UTF-8">
+    <title>SolarShop</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #4CAF50;
+            padding: 15px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        footer {
+            margin-top: 40px;
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+    </style>
 </head>
 <body>
-  <header style="padding:15px; background:#f5f5f5; display:flex; justify-content:space-between; align-items:center;">
-    <h1><a href="{% url 'register' %}" style="text-decoration:none; color:#4CAF50;">SolarShop</a></h1>
-    
+
+<header>
+    <div>
+        <a href="/">🔆 SolarShop</a>
+    </div>
+
     <nav>
-      <a href="{% url 'register' %}" style="margin-right:15px;">Início</a>
-      <a href="/core/clientes/" style="margin-right:15px;">Clientes</a>
-      <a href="/core/produtos/" style="margin-right:15px;">Produtos</a>
+        {% if user.is_authenticated %}
 
-      {% if user.is_authenticated %}
-        <span>Olá, {{ user.username }}</span>
-        <a href="{% url 'logout' %}" 
-           style="padding:5px 10px; background:#e53935; color:white; border:none; border-radius:4px; text-decoration:none; margin-left:10px;">
-           Sair
-        </a>
-      {% else %}
-        <a href="{% url 'login' %}" 
-           style="padding:5px 10px; background:#2196F3; color:white; border:none; border-radius:4px; text-decoration:none; margin-left:10px;">
-           Login
-        </a>
-        <a href="{% url 'register' %}" 
-           style="padding:5px 10px; background:#4CAF50; color:white; border:none; border-radius:4px; text-decoration:none; margin-left:10px;">
-           Cadastrar
-        </a>
-      {% endif %}
+            <a href="{% url 'loja' %}">Loja</a>
+            <a href="{% url 'carrinho' %}">Carrinho</a>
+
+            {% if user.is_staff %}
+            <a href="{% url 'produto_list' %}">Admin Produtos</a>
+            <a href="{% url 'cliente_list' %}">Admin Clientes</a>
+            {% endif %}
+
+            <a href="{% url 'logout' %}">Sair</a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'register' %}">Cadastrar</a>
+
+        {% endif %}
     </nav>
-  </header>
+</header>
 
-  <main style="padding:20px;">
-    {% block content %}{% endblock %}
-  </main>
+<div class="container">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<footer>
+    SolarShop © 2025 — Energia solar ao seu alcance!
+</footer>
+
 </body>
 </html>

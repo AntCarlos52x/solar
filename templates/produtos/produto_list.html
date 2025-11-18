@@ -2,7 +2,9 @@
 {% block content %}
 <h2>Lista de Produtos</h2>
 
-<a href="{% url 'produto_create' %}" class="btn">➕ Novo Produto</a>
+{% if user.is_authenticated and user.is_staff %}
+  <a href="{% url 'produto_create' %}" class="btn">➕ Novo Produto</a>
+{% endif %}
 
 <table border="1" cellspacing="0" cellpadding="8">
     <tr>
@@ -10,7 +12,9 @@
         <th>Descrição</th>
         <th>Preço (R$)</th>
         <th>Estoque</th>
+        {% if user.is_authenticated and user.is_staff %}
         <th>Ações</th>
+        {% endif %}
     </tr>
     {% for produto in produtos %}
     <tr>
@@ -18,10 +22,12 @@
         <td>{{ produto.descricao }}</td>
         <td>{{ produto.preco }}</td>
         <td>{{ produto.estoque }}</td>
+        {% if user.is_authenticated and user.is_staff %}
         <td>
             <a href="{% url 'produto_edit' produto.pk %}">✏️ Editar</a> |
             <a href="{% url 'produto_delete' produto.pk %}" onclick="return confirm('Deseja excluir este produto?')">🗑️ Excluir</a>
         </td>
+        {% endif %}
     </tr>
     {% empty %}
     <tr>

@@ -1,0 +1,14 @@
+# Ignorar ambientes virtuais Python
+venv/
+.venv/
+env/
+ENV/
+
+# Caches e arquivos compilados
+__pycache__/
+*.py[cod]
+
+# Builds e pacotes
+build/
+dist/
+*.egg-info/

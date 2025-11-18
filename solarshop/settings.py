@@ -1,5 +1,3 @@
-# solarshop/settings.py
-
 import os
 from pathlib import Path
 
@@ -26,6 +24,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
 ROOT_URLCONF = 'solarshop.urls'
@@ -55,6 +54,10 @@ DATABASES = {
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static"]
-LOGIN_REDIRECT_URL = '/'      # para onde vai após logar
-LOGOUT_REDIRECT_URL = '/'     # para onde vai após sair
-LOGIN_URL = '/accounts/login/' 
+
+# Autenticação
+LOGIN_REDIRECT_URL = '/produtos/'
+LOGOUT_REDIRECT_URL = '/login/'
+LOGIN_URL = '/login/'
+LOGIN_REDIRECT_URL = '/loja/'
+LOGOUT_REDIRECT_URL = '/'
